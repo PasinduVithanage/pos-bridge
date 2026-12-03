@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>POS Device Bridge</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="logo-wrap" title="POS Device Bridge">
+        <img class="logo" alt="POS Device Bridge forest logo" src="logo.png">
+      </div>
+      <nav class="nav-stack">
+        <button class="nav-button active" data-page="overview" aria-label="Overview" title="Overview"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+        <button class="nav-button" data-page="devices" aria-label="Devices" title="Devices"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+        <button class="nav-button" data-page="printers" aria-label="Printers" title="Printers"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg></button>
+        <button class="nav-button" data-page="scanners" aria-label="Scanners" title="Scanners"><svg viewBox="0 0 24 24"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M7 9v6M10 9v6M14 9v6M17 9v6"/></svg></button>
+        <button class="nav-button" data-page="drivers" aria-label="Driver finder" title="Driver finder"><svg viewBox="0 0 24 24"><path d="M14 6 4 16v4h4L18 10"/><path d="m13 7 4-4 4 4-4 4M11 20h10"/></svg></button>
+        <button class="nav-button" data-page="access" aria-label="Website access" title="Website access"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></button>
+      </nav>
+      <nav class="nav-stack nav-bottom">
+        <button class="nav-button" data-page="activity" aria-label="Activity" title="Activity"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg></button>
+        <button class="nav-button" data-page="diagnostics" aria-label="Diagnostics" title="Diagnostics"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <button class="nav-button" data-page="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.1A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.1A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4h.1v4h-.1a1.7 1.7 0 0 0-1.7.6Z"/></svg></button>
+      </nav>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <div class="brand-lockup"><img src="logo.png" alt=""><span>POS Device Bridge</span></div>
+        <div class="top-actions">
+          <span class="service-pill"><span class="pulse"></span><span id="service-label">Service ready</span></span>
+          <button id="refresh" class="icon-button" aria-label="Refresh current page" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M6.1 9a7 7 0 0 1 11.8-2.6L20 9M4 15l2.1 2.6A7 7 0 0 0 17.9 15"/></svg></button>
+        </div>
+      </header>
+      <section id="content" class="content" tabindex="-1" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
